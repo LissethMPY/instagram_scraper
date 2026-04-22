@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Scraper - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card { transition: transform 0.2s; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .card:hover { transform: translateY(-5px); }
+        .stat-val { font-weight: bold; color: #d63384; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">Instagram Scraper</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col">
+                <h2>Resultados del Perfil: <span id="nombre-perfil" class="text-primary">...</span></h2>
+            </div>
+        </div>
+
+        <div id="galeria" class="row row-cols-1 row-cols-md-3 g-4">
+            </div>
+    </div>
+
+    <script>
+        // Función para cargar el JSON
+        fetch('resultados.json')
+            .then(response => response.json())
+            .then(data => {
+                const galeria = document.getElementById('galeria');
+                const nombrePerfil = document.getElementById('nombre-perfil');
+                
+                if(data.length > 0) {
+                    nombrePerfil.innerText = data[0].perfil_analizado;
+                }
+
+                data.forEach(post => {
+                    const card = `
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-subtitle mb-2 text-muted">Post</h6>
+                                    <p class="card-text small text-truncate">${post.descripcion_completa}</p>
+                                    <hr>
+                                    <div class="d-flex justify-content-between">
+                                        <span>❤️ <span class="stat-val">${post.likes}</span></span>
+                                        <span>💬 <span class="stat-val">${post.comentarios}</span></span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent border-top-0">
+                                    <a href="${post.url}" target="_blank" class="btn btn-outline-primary btn-sm w-100">Ver en Instagram</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    galeria.innerHTML += card;
+                });
+            })
+            .catch(err => {
+                console.error("Error cargando el JSON:", err);
+                document.getElementById('galeria').innerHTML = `<div class="alert alert-danger">Asegúrate de ejecutar el servidor local para ver los datos.</div>`;
+            });
+    </script>
+</body>
+</html>
