@@ -1,13 +1,13 @@
 # Instagram Scraper 🚀
 
-Este proyecto es una herramienta de scraping diseñada para extraer datos de interacción (likes y comentarios) de perfiles públicos de Instagram. El sistema utiliza **Scrapy** como motor principal para gestionar la navegación y el almacenamiento de datos, junto a un **Dashboard visual** para mostrar los resultados.
+Este proyecto es una herramienta de scraping diseñada para extraer datos de interacción (likes y comentarios) de perfiles públicos de Instagram. El sistema utiliza Scrapy como motor principal para gestionar la navegación y el almacenamiento de datos, junto a un Dashboard visual para mostrar los resultados.
 
 ---
 
 ## 1. Análisis de Solicitudes Web
 Para obtener la información, primero se analizó cómo Instagram entrega sus datos:
 
-* **Contenido Dinámico:** Instagram usa JavaScript para cargar los números de likes y comentarios. Esto significa que un scraper normal no los vería. Por eso, integré **Playwright** dentro del flujo de Scrapy, lo que permite abrir un navegador real de forma invisible para que los datos carguen antes de que la araña los recolecte.
+* **Contenido Dinámico:** Instagram usa JavaScript para cargar los números de likes y comentarios. Esto significa que un scraper normal no los vería. Por eso, integré Playwright dentro del flujo de Scrapy, lo que permite abrir un navegador real de forma invisible para que los datos carguen antes de que la araña los recolecte.
 * **Acceso y Sesiones:** La plataforma limita mucho la información si no detecta una sesión activa. Para solucionar esto, configuré Scrapy para que utilice un archivo `cookies.json`, permitiéndole trabajar como si fuera un usuario real autenticado.
 
 ---
@@ -17,7 +17,7 @@ Como Instagram es muy estricto con los bots, apliqué varias configuraciones en 
 
 * **Uso de User-Agent:** El bot se identifica con un "disfraz" de navegador para no parecer un script de Python.
 * **Tiempos de espera:** Añadí pausas aleatorias en el código para simular que un humano está viendo el post, evitando que Instagram detecte ráfagas de peticiones sospechosas.
-* **Selectores Robustos:** En lugar de usar las clases de diseño (CSS) de Instagram, que cambian casi cada semana, utilicé **Selectores de Atributos sobre Metatags**. Al extraer los datos directamente de las etiquetas meta, el bot es mucho más estable.
+* **Selectores Robustos:** En lugar de usar las clases de diseño (CSS) de Instagram, que cambian casi cada semana, utilicé Selectores de Atributos sobre Metatags. Al extraer los datos directamente de las etiquetas meta, el bot es mucho más estable.
 
 ---
 
